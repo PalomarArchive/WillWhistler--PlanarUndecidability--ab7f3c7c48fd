@@ -1,0 +1,421 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: Tractability of planar counting problems is undecidable on small domains
+  description: >-
+    Lean 4 formalization of Theorems A–D and all 72 numbered statements of
+    the paper. The switch families encode an undecidable group word problem
+    into the choice between polynomial-time evaluation and #P-hardness.
+    The development proves recognition undecidability, establishes the
+    domain thresholds for non-virtually-abelian alphabets, and gives
+    nonvanishing bounds for a single planar #CSP constraint on at most four
+    values together with a vanishing example on five values.
+  authors: [William Whistler]
+  responsible_maintainers: [William Whistler]
+  license: Apache-2.0
+
+sources:
+  - title: Tractability of planar counting problems is undecidable on small domains
+    authors: [William Whistler]
+    id: https://arxiv.org/abs/2612.20631
+    type: paper
+    location: Theorems A–D, all 72 numbered statements, and the power counts in §9.5
+    relationship: formalizes
+    author_endorsement: participated
+
+related_formalizations:
+  - id: https://github.com/leanprover-community/mathlib4
+    relationship: builds-on
+  - id: https://github.com/32805433/Small-Groups
+    relationship: builds-on
+    note: Finitely presented groups with undecidable word problem.
+  - id: https://github.com/TauCetiProject/TauCeti
+    relationship: builds-on
+    note: Selected computability, representation theory, and invariant-theory modules.
+
+classification:
+  arxiv: [cs.CC, math.CO]
+  msc2020: [68Q17, 03D35, 20F10, 20F06, 05C31]
+
+status:
+  scope: >-
+    The development covers all 72 numbered statements. Theorems A and B
+    cover bipartite planar Holant on two values, planar Holant
+    on three values, and planar #CSP on five values. Theorem B includes
+    conditional undecidability of tractability under FP ≠ #P, undecidability
+    of finite type, Π⁰₁-completeness of vanishing and indistinguishability,
+    and the absence of a computable witness-size bound. Theorem C gives the
+    alphabet restrictions and thresholds. Theorem D proves the three-copy
+    bound on at most three values, the 32 n³ bound for positive arity on four
+    values, and the five-value example. Theorem 9.13 sharpens the four-value
+    bounds to four copies at arity one and sixteen at arity two. Theorem 8.10
+    verifies the three reflection-closed switch families, both orientations'
+    vanishing in the easy case, and affine switch arity. The benchmark
+    includes the four recognition results on reflection-closed inputs and
+    three injective encodings.
+    The supporting results include the paired-wire first family, the six-value
+    family, the original loop constructions, the transfer and charge-system
+    algorithm, the closing-up criterion, and the five-value integer-entry
+    family. The general recognition theorem permits the signature set and
+    designated label to vary computably with the word and handles adaptive
+    oracle reductions. The four-value proof includes full polynomial trace
+    generation.
+    The rank-one results include the arity-ten vanishing tensor, its crossing
+    closure of value 32, and the four-copy bound through arity nine. The power
+    counts in §9.5 include the closed-network count, the square-grid construction,
+    and the cube's inertness.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Certified.encodeNat_injective
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Certified.encodeValue_injective
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Certified.encodePlaneInput_injective
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Certified.switchFamily_bipartite
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Certified.switchFamily_holant
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Certified.switchFamily_csp
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Certified.undecidability_bipartite
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Certified.undecidability_holant
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Certified.undecidability_csp
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Certified.alphabets
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Certified.thresholds
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Certified.belowFiveValues
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Certified.reflectionFamily_bipartite
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Certified.reflectionFamily_holant
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Certified.reflectionFamily_csp
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Certified.reflectionUndecidability_bipartite
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Certified.reflectionUndecidability_holant
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Certified.reflectionUndecidability_csp
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+    - declaration: Undec.FirstFamily.family_results
+      file: Undec/Network/FirstFamilyHard.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Undec.Recognition.undecidability_of_complete_family
+      file: Undec/Recognition/FamilyUndecidability.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Undec.SixValues.family_results
+      file: Undec/Network/SixValueFamily.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Undec.SingleConstraint.homogeneousInvariant_eq_sum_planar_networks
+      file: Undec/SingleConstraint/PlanarInvariants.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Undec.TraceInvariants.matrixInvariant_eq_tracePolynomial
+      file: Undec/SingleConstraint/PolynomialTraceInvariants.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Undec.SingleConstraint.hasNetwork_of_arity_le_two
+      file: Undec/SingleConstraint/SmallArityPowers.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Undec.Presentation.hasCharges_re
+      file: Undec/Recognition/ChargeSearch.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Undec.Network.ClosingUp.closes_up_iff
+      file: Undec/Network/ClosingUp.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Undec.IntegerFiveValues.family_results
+      file: Undec/Network/IntegerFiveFamily.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Undec.SingleConstraint.fiveCycleTensor_example
+      file: Undec/SingleConstraint/FiveCycleVanishing.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Undec.SingleConstraint.hasNetwork_of_real_rankOne_arity_le_nine
+      file: Undec/SingleConstraint/RankOneNine.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6.2-Sol]
+      framework: Codex
+      tool_setup: Parallel agents, Lean elaboration, Lake builds, Lean Comparator, and con-ron.
+      prompting_notes: >-
+        The paper's author directed the work using a formalization plan and
+        fixed benchmark statements. Agents developed and checked proofs against
+        those statements and used Lean's feedback to revise them.
+
+fidelity:
+  divergences: >-
+    Lean encodes plane networks as genus-zero rotation systems and exact values
+    as rational coordinates in a number field. The complexity statements use
+    Turing machines and polynomial-time Turing reductions. The recognition
+    inputs are dense tables over a fixed finite algebraic coefficient vocabulary.
+    The perfect base group uses perfectification. Reflection-closed palettes
+    list the reversed tensors explicitly, and their recognition statements
+    use reflection closure as a promise on the input.
+
+    In the six families of Theorems A and 8.10 the encoded base relators end
+    in identity-reading suffixes that keep the capping words nonempty. The
+    two-value families use 0101. The three-value family of Theorem A uses
+    t₁², and the reflected family uses e₂e₂. The five-value families use s³,
+    which also ends the reflected five-value switch word. The three-value family of Theorem A
+    includes tiles for t₀², t₁², and t₂². The reflected five-value family
+    includes a tile for u².
+
+    For Theorem A on five values, the lettering takes degrees in the
+    finitely presented capping group. The quasimorphism is pulled back to a
+    finite-index subgroup of that group. The reflected and integer-entry
+    five-value families take degrees in the positive-orientation subgroup
+    of the ambient semidirect product, which contains the group generated by
+    u and s used in the paper.
+
+    The charge search replaces real charges by integer charges and enumerates
+    polynomial certificates for the basis. It verifies each polynomial identity
+    by evaluating at more points than its degree. The integer-entry closure
+    multiplies the signs of the changed edge ends to prove noncancellation.
+    Its hardness reduction uses exact signed Potts interpolation.
+
+    The three-copy bound on at most three values covers arity zero.
+    The 32 n³ bound on four values requires positive arity.
+    The square-grid code subdivides each wire by a binary equality, including
+    the boundary wires. This preserves the copy and boundary counts and
+    nonvanishing of the gadget.
+    The unnumbered hard-gadget remark in §8.5 and bounded-arity remark in §10.2
+    lie outside the formalized scope.
+
+review:
+  status: self-assessed
+  notes: >-
+    Lean Comparator matched all eighteen declarations to Challenge.lean,
+    including the 32 n³ bound in Theorem D, and the default Lean kernel
+    accepted their proofs. The con-ron checker in verified mode accepted
+    the export of 202 declarations covering the numbered statements, benchmark,
+    and supplemental results. The proof-library axiom audit verified the
+    recorded standard axioms on 71,838 declarations.
+
+alignment:
+  namespace: Certified
+  statement_map: STATEMENT_MAP.md
+  statements:
+    - source: Theorem A
+      lean:
+        - Certified.switchFamily_bipartite
+        - Certified.switchFamily_holant
+        - Certified.switchFamily_csp
+      module: Solution
+      status: proved
+    - source: Theorem B
+      lean:
+        - Certified.undecidability_bipartite
+        - Certified.undecidability_holant
+        - Certified.undecidability_csp
+      module: Solution
+      status: proved
+    - source: Theorem C
+      lean: [Certified.alphabets, Certified.thresholds]
+      module: Solution
+      status: proved
+    - source: Theorem D
+      lean: Certified.belowFiveValues
+      module: Solution
+      status: proved
+    - source: Theorem 8.10
+      lean:
+        - Certified.reflectionFamily_bipartite
+        - Certified.reflectionFamily_holant
+        - Certified.reflectionFamily_csp
+      module: Solution
+      status: proved
+    - source: Recognition consequences of Theorem 8.10
+      lean:
+        - Certified.reflectionUndecidability_bipartite
+        - Certified.reflectionUndecidability_holant
+        - Certified.reflectionUndecidability_csp
+      module: Solution
+      status: proved
+    - source: Theorem 5.4
+      lean: Undec.FirstFamily.family_results
+      module: Undec.Network.FirstFamilyHard
+      status: proved
+    - source: Theorem 5.5
+      lean: Undec.Recognition.undecidability_of_complete_family
+      module: Undec.Recognition.FamilyUndecidability
+      status: proved
+      note: >-
+        The base word problem is Σ⁰₁-complete. The full signature set and
+        switch label are computed from the word.
+    - source: Theorem 8.5
+      lean: Undec.TwoValues.original_loop_family
+      module: Undec.Network.TwoValueLoopFamily
+      status: proved
+    - source: Theorem 8.6
+      lean: Undec.ThreeValues.original_loop_family
+      module: Undec.Network.ThreeValueLoopFamily
+      status: proved
+    - source: Theorem 8.8
+      lean: Undec.FiveValues.Loop.family_results
+      module: Undec.Network.FiveValueLoopFamily
+      status: proved
+    - source: Theorem 8.9
+      lean: Undec.SixValues.family_results
+      module: Undec.Network.SixValueFamily
+      status: proved
+    - source: Lemma 9.1(3–4)
+      lean:
+        - Undec.SingleConstraint.interval_closure_eq_sum_networks
+        - Undec.SingleConstraint.auxiliary_uncrossing_eq_sum_gadgets
+      module: Undec.SingleConstraint.Uncrossing
+      status: proved
+    - source: Lemma 9.3
+      lean: Undec.SingleConstraint.homogeneousInvariant_eq_sum_planar_networks
+      module: Undec.SingleConstraint.PlanarInvariants
+      status: proved
+    - source: Theorem 9.10
+      lean: Undec.TraceInvariants.matrixInvariant_eq_tracePolynomial
+      module: Undec.SingleConstraint.PolynomialTraceInvariants
+      status: proved
+    - source: Theorem 9.13, the bounds at arities one and two
+      lean: Undec.SingleConstraint.hasNetwork_of_arity_le_two
+      module: Undec.SingleConstraint.SmallArityPowers
+      status: proved
+    - source: Lemma 9.15(3)
+      lean: Undec.Presentation.hasCharges_re
+      module: Undec.Recognition.ChargeSearch
+      status: proved
+    - source: Lemma 9.16
+      lean: Undec.Network.ClosingUp.closes_up_iff
+      module: Undec.Network.ClosingUp
+      status: proved
+    - source: Lemma 9.18
+      lean:
+        - Undec.Lettering.tile_degrees_eq_one_of_nonnegative
+        - Undec.Lettering.tile_degrees_square_of_real
+      module: Undec.Network.EntriesAndDegrees
+      status: proved
+    - source: Lemma 9.19
+      lean:
+        - Undec.Lettering.exists_conj_inv_real_switch
+        - Undec.Lettering.real_switch_not_positive
+      module: Undec.Network.RealSwitches
+      status: proved
+    - source: Theorem 9.20
+      lean: Undec.IntegerFiveValues.family_results
+      module: Undec.Network.IntegerFiveFamily
+      status: proved
+    - source: Observation 9.21
+      lean:
+        - Undec.SingleConstraint.fiveCycleTensor_example
+        - Undec.SingleConstraint.fiveCycleTensor_not_positive
+      module: Undec.SingleConstraint.FiveCycleVanishing
+      status: proved
+    - source: Crossing closure in Observation 9.21
+      lean:
+        - Undec.SingleConstraint.fiveCycleCrossingCode_value
+        - Undec.SingleConstraint.fiveCycleCrossingCode_not_plane
+      module: Undec.SingleConstraint.FiveCycleCrossing
+      status: proved
+    - source: Lemma 9.22
+      lean:
+        - Undec.SingleConstraint.hasNetwork_of_real_rankOne_arity_le_nine
+      module: Undec.SingleConstraint.RankOneNine
+      status: proved
+    - source: Closed-network count for the powers in §9.5
+      lean:
+        - Undec.SingleConstraint.fiveCyclePower_closed_count
+        - Undec.SingleConstraint.hasNetwork_fiveCycleBase_iff
+        - Undec.SingleConstraint.fiveCyclePower_vanishes
+      module: Undec.SingleConstraint.FiveCyclePowerCount
+      status: proved
+    - source: Connected cube-gadget count in §9.5
+      lean:
+        - Undec.SingleConstraint.fiveCycleCube_connected_gadget_copy_bound
+        - Undec.SingleConstraint.fiveCycleCube_inert
+      module: Undec.SingleConstraint.FiveCycleOpenCount
+      status: proved
+    - source: Square-grid count in §9.5
+      lean:
+        - Undec.SingleConstraint.fiveCycleSquare_grid_gadget
+        - Undec.SingleConstraint.fiveCycleSquare_not_inert
+      module: Undec.SingleConstraint.FiveCycleSquare
+      status: proved
+    - source: Obstruction to strictly positive readings of the powers in §9.5
+      lean:
+        - Undec.SingleConstraint.fiveCyclePower_not_positive
+      module: Undec.SingleConstraint.FiveCycleVanishing
+      status: proved
+
+acknowledgements: >-
+  The development uses Mathlib and includes modules from Small-Groups and
+  TauCeti. The included third-party sources retain their license notices in
+  licenses/.

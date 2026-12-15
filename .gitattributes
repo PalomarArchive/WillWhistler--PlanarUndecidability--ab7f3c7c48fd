@@ -1,0 +1,3 @@
+/SmallPresentation/**/*.lean -text whitespace=-blank-at-eof
+/TauCeti/**/*.lean -text whitespace=-blank-at-eof
+/licenses/** -text

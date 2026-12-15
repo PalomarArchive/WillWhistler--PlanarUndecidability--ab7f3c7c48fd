@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Certified.encodeNat_injective",
+    "Certified.encodeValue_injective",
+    "Certified.encodePlaneInput_injective",
+    "Certified.switchFamily_bipartite",
+    "Certified.switchFamily_holant",
+    "Certified.switchFamily_csp",
+    "Certified.undecidability_bipartite",
+    "Certified.undecidability_holant",
+    "Certified.undecidability_csp",
+    "Certified.alphabets",
+    "Certified.thresholds",
+    "Certified.belowFiveValues",
+    "Certified.reflectionFamily_bipartite",
+    "Certified.reflectionFamily_holant",
+    "Certified.reflectionFamily_csp",
+    "Certified.reflectionUndecidability_bipartite",
+    "Certified.reflectionUndecidability_holant",
+    "Certified.reflectionUndecidability_csp"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
